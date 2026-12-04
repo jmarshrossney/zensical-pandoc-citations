@@ -21,3 +21,4 @@ Releases are made by the maintainer only.
 Generated once from the template recorded in .copier-answers.yml.
 `copier update` never touches this file, so it is the project's to rewrite.
 -->
+- Citation tooltips borrow the theme's footnote tooltips by adding `class="footnote-ref"` to pandoc's links; `test_theme_still_has_footnote_tooltips` fails when a Zensical release changes what that script looks for.

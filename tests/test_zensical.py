@@ -83,6 +83,20 @@ def test_build(site):
         < html.index('id="appendix"')
     )
     assert "<!-- bibliography -->" not in html
+    assert html.count('class="footnote-ref"') == 2
+
+
+def test_theme_still_has_footnote_tooltips(site):
+    """Fail when a Zensical release changes what footnote tooltips look for.
+
+    Citation tooltips rely on the theme's script matching ``.footnote-ref``
+    under the ``content.footnote.tooltips`` feature.
+    """
+    assert build(site).returncode == 0
+    (bundle,) = (site / "site" / "assets" / "javascripts").glob("bundle.*.js")
+    js = bundle.read_text(encoding="utf-8")
+    assert '".footnote-ref"' in js
+    assert '"content.footnote.tooltips"' in js
 
 
 def test_strict_config_fails_build_on_unknown_key(site):

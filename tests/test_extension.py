@@ -70,7 +70,7 @@ def test_default_css_precedes_bibliography(md):
 
 
 def test_css_can_be_turned_off(md):
-    html = md(f"Text [@{KENNEDY}].", css="none")
+    html = md(f"Text [@{KENNEDY}].", css="none", tooltips=False)
     assert "<style>" not in html
     assert 'id="refs"' in html
 
@@ -78,6 +78,33 @@ def test_css_can_be_turned_off(md):
 def test_unknown_css_lists_the_choices():
     with pytest.raises(ValueError, match=r"'default', 'none'"):
         CitationExtension(bibliography=str(BIB), css="fancy")
+
+
+@pytest.mark.parametrize("style", ["apa", "ieee"])
+def test_tooltips(md, style):
+    html = md(f"Text [@{KENNEDY}; @{CLEARY}].", style=style)
+    assert html.count('class="footnote-ref"') == 2
+    entries = re.findall(
+        r'<div id="ref-[^"]+" class="csl-entry" role="listitem">\n(.*)\n</div>', html
+    )
+    assert len(entries) == 2
+    for entry in entries:
+        assert entry.startswith('<div class="csl-entry-body">')
+        assert entry.endswith("</div>")
+    assert ".citation .footnote-ref" in html
+
+
+def test_tooltips_without_default_css(md):
+    html = md(f"Text [@{KENNEDY}].", css="none")
+    assert 'class="footnote-ref"' in html
+    assert ".citation .footnote-ref" in html
+    assert "hanging-indent" not in html.split("</style>")[0]
+
+
+def test_tooltips_can_be_turned_off(md):
+    html = md(f"Text [@{KENNEDY}].", tooltips=False)
+    assert "footnote-ref" not in html
+    assert "csl-entry-body" not in html
 
 
 def test_no_css_without_bibliography(md):
