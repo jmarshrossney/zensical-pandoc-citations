@@ -17,6 +17,9 @@ log = logging.getLogger(__name__)
 
 MARKER = "<!-- bibliography -->"
 CSS_NONE = "none"
+_TOOLTIPS_CSS = (
+    files("zensical_refs").joinpath("tooltips.css").read_text(encoding="utf-8")
+)
 
 
 def bundled_css() -> dict[str, str]:
@@ -27,6 +30,13 @@ def bundled_css() -> dict[str, str]:
         if f.name.endswith(".css")
     }
 
+
+# pandoc's citation links, and its bibliography entries, with --wrap=none.
+_CITE_LINK = 'role="doc-biblioref"'
+_ENTRY = re.compile(
+    r'(<div id="ref-[^"]+" class="csl-entry" role="listitem">)\n(.*?)\n</div>',
+    re.DOTALL,
+)
 
 # pandoc citation keys: start alphanumeric or _, internal punctuation allowed
 # only when followed by an alphanumeric.
@@ -46,6 +56,25 @@ _VERBATIM = re.compile(
 # Fences at any indent, since they nest inside admonitions, tabs and lists.
 _FENCE = re.compile(r"^\s*(`{3,}|~{3,}|\$\$\s*$)")
 _PLACEHOLDER = re.compile("\x02zrcite\\d+\x03")
+
+
+def _add_tooltips(citation: str) -> str:
+    """Give a citation's links the class Zensical shows footnote tooltips for.
+
+    With the ``content.footnote.tooltips`` feature, Zensical's theme shows a
+    tooltip on any ``a.footnote-ref``, filled with the child elements of the
+    element its ``href`` points to: here, the bibliography entry.
+    """
+    return citation.replace(_CITE_LINK, f'class="footnote-ref" {_CITE_LINK}')
+
+
+def _wrap_entries(bibliography: str) -> str:
+    """Wrap each bibliography entry's contents in one ``div``.
+
+    The theme's tooltip copies only the entry's child elements, so without
+    the wrapper an author-date entry's bare text would be dropped.
+    """
+    return _ENTRY.sub(r'\1\n<div class="csl-entry-body">\2</div>\n</div>', bibliography)
 
 
 class CitationError(ValueError):
@@ -101,14 +130,17 @@ class CitationPreprocessor(Preprocessor):
             csl=self.ext.csl,
             pandoc=self.ext.pandoc,
         )
+        citations, bib = rendered.citations, rendered.bibliography
+        css = [self.ext.css]
+        if self.ext.tooltips:
+            citations = [_add_tooltips(c) for c in citations]
+            bib = _wrap_entries(bib)
+            css.append(_TOOLTIPS_CSS)
+        if any(css):
+            bib = "<style>\n" + "".join(css) + "</style>\n" + bib
         stash = self.md.htmlStash
-        cites = {
-            _placeholder(i): stash.store(c) for i, c in enumerate(rendered.citations)
-        }
+        cites = {_placeholder(i): stash.store(c) for i, c in enumerate(citations)}
         out = [_PLACEHOLDER.sub(lambda m: cites[m.group(0)], ln) for ln in out]
-        bib = rendered.bibliography
-        if self.ext.css:
-            bib = f"<style>\n{self.ext.css}</style>\n{bib}"
         block = ["", stash.store(bib), ""]
         if not rendered.bibliography:
             block = [""]
@@ -169,6 +201,9 @@ class CitationExtension(Extension):
             the bibliography, or ``"none"``. ``"default"`` spaces the entries
             and lays out hanging-indent and numeric styles. Bundled rules have
             zero specificity, so a site's own CSS overrides them.
+        tooltips: Show each cited entry in a tooltip over its citation, by
+            reusing Zensical's footnote tooltips; needs the theme feature
+            ``content.footnote.tooltips``.
     """
 
     def __init__(self, **kwargs: Any) -> None:
@@ -184,6 +219,7 @@ class CitationExtension(Extension):
             "pandoc": ["", "pandoc binary; empty for the bundled one"],
             "strict": [False, "Fail on unknown citation keys instead of warning"],
             "css": ["default", 'Bundled bibliography stylesheet, or "none"'],
+            "tooltips": [True, "Show cited entries in Zensical footnote tooltips"],
         }
         super().__init__(**kwargs)
         self.bibliography = Path(self.getConfig("bibliography"))
@@ -201,6 +237,7 @@ class CitationExtension(Extension):
             choices = ", ".join(repr(n) for n in [*sorted(bundled), CSS_NONE])
             raise ValueError(f"unknown css {name!r}; choose from {choices}")
         self.css = bundled.get(name, "")
+        self.tooltips = bool(self.getConfig("tooltips"))
         self.keys = bib_keys(self.bibliography)
 
     def extendMarkdown(self, md: Markdown) -> None:

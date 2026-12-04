@@ -21,6 +21,7 @@ bibliography = "refs.bib"  # relative to where zensical runs
 csl = "apa.csl"            # optional; pandoc's chicago-author-date if unset
 strict = false             # true: an unknown key fails the build
 css = "default"            # bundled bibliography stylesheet, or "none"
+tooltips = true            # entry in a tooltip; needs content.footnote.tooltips
 ```
 
 Adding any `markdown_extensions` table replaces Zensical's default set, so list the other extensions you use alongside it.
@@ -37,6 +38,7 @@ Kennedy and O'Hagan [-@Kennedy2001] showed this.
 - Anything pandoc accepts inside brackets works: several keys, prefixes, locators, `-@key` to suppress the author.
 - `<!-- bibliography -->` places the bibliography; without it, the bibliography is appended to the page.
 - Citations inside code and maths are left alone.
+- With the theme feature `content.footnote.tooltips`, hovering over a citation shows the full entry.
 
 Restyle the bibliography with your own `extra_css`: the bundled rules have zero specificity, so yours win.
 

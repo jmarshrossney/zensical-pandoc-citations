@@ -1,0 +1,11 @@
+/* Citation links borrow the theme's footnote-ref class for its tooltips;
+   undo the small bold type the theme gives footnote markers. */
+.md-typeset .citation .footnote-ref {
+  font-size: inherit;
+  font-weight: inherit;
+}
+/* In the tooltip, outside its entry, a numeric style's label repeats the
+   citation it hovers over. */
+:not(.csl-entry) > .csl-entry-body > .csl-left-margin {
+  display: none;
+}

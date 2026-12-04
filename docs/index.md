@@ -23,6 +23,7 @@ csl = "apa.csl"
 strict = false
 pandoc = ""
 css = "default"
+tooltips = true
 ```
 
 | Key | Default | Meaning |
@@ -32,7 +33,7 @@ css = "default"
 | `strict` | `false` | Fail the build on a key missing from the bibliography, instead of warning |
 | `pandoc` | empty | pandoc binary to use; empty for the bundled one |
 | `css` | `"default"` | Bundled stylesheet for the bibliography, or `"none"`; see [Styling the bibliography](#styling-the-bibliography) |
-
+| `tooltips` | `true` | Show each cited entry in a tooltip over the citation; see [Tooltips](#tooltips) |
 
 Adding any `markdown_extensions` table replaces Zensical's default set, so list the other extensions you use alongside it.
 
@@ -64,6 +65,21 @@ extra_css = ["stylesheets/extra.css"]
 
 pandoc marks up the bibliography as a `div.csl-bib-body`, with the class `hanging-indent` when the CSL style asks for one, holding a `div.csl-entry` for each entry.
 In numeric styles each entry holds a `div.csl-left-margin` for the label and a `div.csl-right-inline` for the rest.
+With tooltips on, each entry's contents are wrapped in one more `div.csl-entry-body`.
+
+## Tooltips
+
+Hovering over a citation shows the full bibliography entry, as on this page.
+This reuses Zensical's footnote tooltips, so it needs that theme feature turned on:
+
+```toml
+[project.theme]
+features = ["content.footnote.tooltips"]
+```
+
+Without it, citations are plain links to the bibliography.
+The extension marks citation links with the class the theme looks for, `footnote-ref`, which is not a documented interface: a Zensical release could change it.
+A small stylesheet that keeps citations from looking like footnote markers comes with the tooltips, whatever `css` is set to.
 
 ## Writing citations
 
