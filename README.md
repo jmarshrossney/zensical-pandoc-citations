@@ -8,7 +8,7 @@ Render citations and bibliographies in [Zensical](https://zensical.org/) sites.
 
 References are specified in a `.bib` file, formatted by pandoc's citeproc, and styled using a `.csl` file written in the Citation Style Language.
 
-See the [**documentation**](https://jmarshrossney.github.io/zensical-pandoc-citations/)) for both instructions and an example of how this looks in practice.
+See the [**documentation**](https://jmarshrossney.github.io/zensical-pandoc-citations/) for both instructions and an example of how this looks in practice.
 
 > [!NOTE]
 > This is a stop-gap solution, up until the [Zensical module API](https://zensical.org/roadmap/#module-api) system is released.
