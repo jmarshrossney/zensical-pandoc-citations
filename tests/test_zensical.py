@@ -22,7 +22,7 @@ alternate_style = true
 [project.markdown_extensions.pymdownx.arithmatex]
 generic = true
 
-[project.markdown_extensions.zensical_refs]
+[project.markdown_extensions.zensical_pandoc_citations]
 bibliography = "refs.bib"
 csl = "apa.csl"
 """

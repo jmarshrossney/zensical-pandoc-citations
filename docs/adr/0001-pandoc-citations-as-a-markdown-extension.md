@@ -24,7 +24,7 @@ Tested in Zensical 0.1.2:
 
 ## Decision
 
-1. **A Python-Markdown extension**, `zensical_refs`, configured in `zensical.toml`.
+1. **A Python-Markdown extension**, `zensical_pandoc_citations`, configured in `zensical.toml`.
 2. **One bibliography per page**, listing what that page cites; nothing is collected across pages.
 3. **Pandoc's citeproc renders everything**, from a BibTeX/BibLaTeX file tracked in the documented project's repository.
    The pandoc binary comes from the `pypandoc-binary` wheel, so `pip install` is the whole install; a `pandoc` key points at another binary.

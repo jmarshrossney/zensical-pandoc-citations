@@ -1,10 +1,10 @@
 # AGENTS.md
 
-`zensical-refs` — Pandoc-rendered citations and per-page bibliographies for Zensical.
+`zensical-pandoc-citations` — Pandoc-rendered citations and per-page bibliographies for Zensical.
 
 Run every check with `uv run just`; `uv run just --list` shows the other recipes.
 [CONTRIBUTING.md](CONTRIBUTING.md) explains the setup and the recipes, and how to release.
-Project-specific recipes go in `zensical-refs.just`, which the justfile imports and the template never writes.
+Project-specific recipes go in `zensical-pandoc-citations.just`, which the justfile imports and the template never writes.
 Other tools add their own workflow file under `.github/workflows/` rather than jobs in `ci.yml`.
 Releases are made by the maintainer only.
 `README.md` and `docs/index.md` cover the same ground, so a change to one should be reflected in the other; the README differs only where GitHub cannot render something, such as citations and admonitions.

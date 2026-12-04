@@ -3,7 +3,7 @@ import re
 
 import pytest
 
-from zensical_refs import CitationError, CitationExtension
+from zensical_pandoc_citations import CitationError, CitationExtension
 
 from .conftest import BIB
 
@@ -146,14 +146,14 @@ def test_page_without_citations_drops_marker(md):
 
 
 def test_unknown_key_warns(md, caplog):
-    with caplog.at_level(logging.WARNING, logger="zensical_refs"):
+    with caplog.at_level(logging.WARNING, logger="zensical_pandoc_citations"):
         html = md(f"[@{KENNEDY}; @Nobody1999]")
     assert "Nobody1999" in caplog.text
     assert entry_ids(html) == [KENNEDY]
 
 
 def test_only_unknown_keys_renders_without_bibliography(md, caplog):
-    with caplog.at_level(logging.WARNING, logger="zensical_refs"):
+    with caplog.at_level(logging.WARNING, logger="zensical_pandoc_citations"):
         html = md("See [@Nobody1999].")
     assert "Nobody1999" in caplog.text
     assert 'class="citation"' in html

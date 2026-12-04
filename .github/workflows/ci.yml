@@ -39,4 +39,4 @@ jobs:
       - uses: actions/checkout@v6
       - uses: astral-sh/setup-uv@v8.1.0
       - run: uv build
-      - run: uv run --isolated --no-project --with dist/*.whl python -c "import zensical_refs"
+      - run: uv run --isolated --no-project --with dist/*.whl python -c "import zensical_pandoc_citations"

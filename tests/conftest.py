@@ -15,8 +15,8 @@ def md():
             cfg["csl"] = str(DATA / f"{style}.csl")
         return markdown.markdown(
             text,
-            extensions=["fenced_code", "zensical_refs"],
-            extension_configs={"zensical_refs": cfg},
+            extensions=["fenced_code", "zensical_pandoc_citations"],
+            extension_configs={"zensical_pandoc_citations": cfg},
         )
 
     return convert
