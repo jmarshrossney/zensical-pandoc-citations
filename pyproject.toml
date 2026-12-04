@@ -6,7 +6,7 @@ build-backend = "uv_build"
 
 [project]
 name = "zensical-pandoc-citations"
-version = "0.1.0.dev0"
+version = "0.1.0rc1"
 description = "Pandoc-rendered citations and per-page bibliographies for Zensical."
 authors = [
     { name = "Joe Marsh Rossney", email = "17361029+jmarshrossney@users.noreply.github.com" }
