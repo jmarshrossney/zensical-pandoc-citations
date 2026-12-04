@@ -7,6 +7,7 @@ Run every check with `uv run just`; `uv run just --list` shows the other recipes
 Project-specific recipes go in `zensical-refs.just`, which the justfile imports and the template never writes.
 Other tools add their own workflow file under `.github/workflows/` rather than jobs in `ci.yml`.
 Releases are made by the maintainer only.
+`README.md` and `docs/index.md` cover the same ground, so a change to one should be reflected in the other; the README differs only where GitHub cannot render something, such as citations and admonitions.
 
 ## Gotchas
 

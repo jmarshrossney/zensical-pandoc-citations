@@ -1,69 +1,100 @@
 # zensical-refs
 
-Pandoc-rendered citations and per-page bibliographies for [Zensical](https://zensical.org/).
+[![CI](https://github.com/jmarshrossney/zensical-refs/actions/workflows/ci.yml/badge.svg)](https://github.com/jmarshrossney/zensical-refs/actions/workflows/ci.yml)
+[![Docs](https://github.com/jmarshrossney/zensical-refs/actions/workflows/docs.yml/badge.svg)](https://jmarshrossney.github.io/zensical-refs)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://github.com/jmarshrossney/zensical-refs/blob/main/LICENSE)
 
-A stopgap: a Python-Markdown extension, because Zensical has no public plugin API yet.
-Write `[@key]` in a page, keep a `.bib` file in the repository, and each page gets its citations and its own bibliography, formatted by pandoc's citeproc in any [CSL style](https://github.com/citation-style-language/styles).
-Pandoc comes with the package, bundled by `pypandoc-binary`, so nothing else needs installing.
+Render citations and bibliographies in [Zensical](https://zensical.org/) sites (such as [this package's documentation](https://jmarshrossney.github.io/zensical-refs/)).
+
+References are specified in a `.bib` file, formatted by pandoc's citeproc, and styled using a `.csl` file written in the Citation Style Language.
+
+> [!NOTE]
+> This is a stop-gap solution, up until the [Zensical module API](https://zensical.org/roadmap/#module-api) system is released.
+> When that happens, I'd expect to see a better implementation appear fairly quickly.
 
 ## Installation
 
+Install from the github repository.
+
 ```sh
-pip install zensical-refs
+uv add git+https://github.com/jmarshrossney/zensical-refs
+# or
+pip install git+https://github.com/jmarshrossney/zensical-refs
 ```
 
-## Usage
+This also installs pandoc through [`pypandoc-binary`](https://pypi.org/project/pypandoc-binary/).
+
+## Configuration
 
 ```toml
 # zensical.toml
 [project.markdown_extensions.zensical_refs]
-bibliography = "refs.bib"  # relative to where zensical runs
-csl = "apa.csl"            # optional; pandoc's chicago-author-date if unset
-strict = false             # true: an unknown key fails the build
-css = "default"            # bundled bibliography stylesheet, or "none"
-tooltips = true            # entry in a tooltip; needs content.footnote.tooltips
+bibliography = "refs.bib"
+csl = "apa.csl"
+strict = false
+pandoc = ""
+css = "default"
+tooltips = true
 ```
 
-Adding any `markdown_extensions` table replaces Zensical's default set, so list the other extensions you use alongside it.
+| Key | Default | Meaning |
+| --- | --- | --- |
+| `bibliography` | `refs.bib` | BibTeX/BibLaTeX file, relative to where `zensical` runs |
+| `csl` | empty | CSL style file; empty for pandoc's built-in `chicago-author-date` |
+| `strict` | `false` | Fail the build on a key missing from the bibliography, instead of warning |
+| `pandoc` | empty | pandoc binary to use; empty for the bundled one |
+| `css` | `"default"` | Bundled stylesheet for the bibliography, or `"none"` |
+| `tooltips` | `true` | Show each cited entry in a tooltip over the citation |
 
-```markdown
-Calibration needs a discrepancy term [@Kennedy2001; see @Brynjarsdottir2014, sec. 3].
-Kennedy and O'Hagan [-@Kennedy2001] showed this.
 
-## References
+## Writing citations
 
-<!-- bibliography -->
+The syntax is inherited from pandoc.
+
+| Source | Renders as |
+| --- | --- |
+| `[@Metropolis1953]` | (Metropolis et al. 1953) |
+| `[@Metropolis1953; @Harris2020]` | (Metropolis et al. 1953; Harris et al. 2020) |
+| `[see @Harris2020, p. 358]` | (see Harris et al. 2020, 358) |
+| `Metropolis et al. [-@Metropolis1953]` | Metropolis et al. (1953) |
+
+
+## Customisation 
+
+### Placement
+
+By default the bibliography is placed at the end of the page.
+If the page has `<!-- bibliography -->` (on a line of its own) it will instead be placed there.
+
+### CSS
+
+You can override the bundled CSS rules in [default.css](https://github.com/jmarshrossney/zensical-refs/blob/main/src/zensical_refs/css/default.css) in your own stylesheet (no need for `!important`), e.g.
+
+```css
+/* docs/stylesheets/extra.css */
+.csl-bib-body {
+  font-size: inherit;
+}
+.csl-bib-body .csl-entry {
+  margin-bottom: 0.4em;
+}
 ```
 
-- Anything pandoc accepts inside brackets works: several keys, prefixes, locators, `-@key` to suppress the author.
-- `<!-- bibliography -->` places the bibliography; without it, the bibliography is appended to the page.
-- Citations inside code and maths are left alone.
-- With the theme feature `content.footnote.tooltips`, hovering over a citation shows the full entry.
-
-Restyle the bibliography with your own `extra_css`: the bundled rules have zero specificity, so yours win.
-
-After editing the `.bib` or `.csl`, run `zensical build --clean`: Zensical's cache does not notice changes to them.
-
-See the [documentation](https://jmarshrossney.github.io/zensical-refs) for more.
-
-## Development
-
-See [CONTRIBUTING.md](CONTRIBUTING.md). In short: `uv sync`, then `uv run just`.
-
-```
-uv run just                  # lint, typecheck, test, docs
-uv run just lint             # ruff format, ruff check --fix
-uv run just lint-check       # non-mutating variant, used by CI
-uv run just typecheck        # pyright
-uv run just test             # pytest
-uv run just test-cov         # pytest with coverage, fails under 90%
-uv run just doctest          # run the doctest examples in src/
-uv run just docs             # zensical build
-uv run just docs-serve       # the same, with a live-reloading local server
-uv run just bump             # re-pin uv and the pre-commit hooks to the installed uv
+```toml
+# zensical.toml
+[project]
+extra_css = ["stylesheets/extra.css"]
 ```
 
----
+## Troubleshooting
 
-Generated from a [Copier](https://copier.readthedocs.io/) template, recorded in
-`.copier-answers.yml`. Pull later template changes with `copier update`.
+- Citations inside code blocks, inline code and maths are left as written.
+- Bare citations without brackets (`@Metropolis1953 says`) are not recognised.
+- Zensical caches rendered pages and does not notice edits to the `.bib` or `.csl` file.
+  After changing either, run `zensical build --clean`.
+- The hover behaviour reuses Zensical's footnote tooltips, so it requires that theme feature to be turned on:
+  ```toml
+  [project.theme]
+  features = ["content.footnote.tooltips"]
+  ```
+
