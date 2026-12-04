@@ -22,7 +22,7 @@ bibliography = "refs.bib"
 csl = "apa.csl"
 strict = false
 pandoc = ""
-css = true
+css = "default"
 ```
 
 | Key | Default | Meaning |
@@ -31,13 +31,39 @@ css = true
 | `csl` | empty | CSL style file; empty for pandoc's built-in `chicago-author-date` |
 | `strict` | `false` | Fail the build on a key missing from the bibliography, instead of warning |
 | `pandoc` | empty | pandoc binary to use; empty for the bundled one |
-| `css` | `true` | Add a `<style>` element that spaces the bibliography entries and sets them in a slightly smaller font |
+| `css` | `"default"` | Bundled stylesheet for the bibliography, or `"none"`; see [Styling the bibliography](#styling-the-bibliography) |
 
-The default CSS has zero specificity, so any rule for `.csl-bib-body` or `.csl-entry` in your own stylesheet overrides it; set `css = false` to leave it out altogether.
 
 Adding any `markdown_extensions` table replaces Zensical's default set, so list the other extensions you use alongside it.
 
 Zensical's own `--strict` does not see warnings from Markdown extensions, so `strict = true` is the way to fail a build on a missing key.
+
+## Styling the bibliography
+
+The `css` key names a stylesheet bundled with the package, which goes in a `<style>` element before each page's bibliography.
+`"default"`, the only one so far, sets the entries in a slightly smaller font with space between them, gives author-date styles a hanging indent, and puts a numeric style's labels in a column of their own.
+`"none"` leaves it out.
+
+Every bundled rule has zero specificity, so your own stylesheet overrides any of it without `!important`:
+
+```css
+/* docs/stylesheets/extra.css */
+.csl-bib-body {
+  font-size: inherit;
+}
+.csl-bib-body .csl-entry {
+  margin-bottom: 0.4em;
+}
+```
+
+```toml
+# zensical.toml
+[project]
+extra_css = ["stylesheets/extra.css"]
+```
+
+pandoc marks up the bibliography as a `div.csl-bib-body`, with the class `hanging-indent` when the CSL style asks for one, holding a `div.csl-entry` for each entry.
+In numeric styles each entry holds a `div.csl-left-margin` for the label and a `div.csl-right-inline` for the rest.
 
 ## Writing citations
 

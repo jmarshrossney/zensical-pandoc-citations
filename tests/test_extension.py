@@ -70,9 +70,14 @@ def test_default_css_precedes_bibliography(md):
 
 
 def test_css_can_be_turned_off(md):
-    html = md(f"Text [@{KENNEDY}].", css=False)
+    html = md(f"Text [@{KENNEDY}].", css="none")
     assert "<style>" not in html
     assert 'id="refs"' in html
+
+
+def test_unknown_css_lists_the_choices():
+    with pytest.raises(ValueError, match=r"'default', 'none'"):
+        CitationExtension(bibliography=str(BIB), css="fancy")
 
 
 def test_no_css_without_bibliography(md):

@@ -16,11 +16,17 @@ from zensical_refs.render import bib_keys, render
 log = logging.getLogger(__name__)
 
 MARKER = "<!-- bibliography -->"
-STYLE = (
-    "<style>\n"
-    + files("zensical_refs").joinpath("bibliography.css").read_text()
-    + "</style>\n"
-)
+CSS_NONE = "none"
+
+
+def bundled_css() -> dict[str, str]:
+    """Return the bundled bibliography stylesheets, by name."""
+    return {
+        f.name.removesuffix(".css"): f.read_text(encoding="utf-8")
+        for f in files("zensical_refs").joinpath("css").iterdir()
+        if f.name.endswith(".css")
+    }
+
 
 # pandoc citation keys: start alphanumeric or _, internal punctuation allowed
 # only when followed by an alphanumeric.
@@ -101,7 +107,9 @@ class CitationPreprocessor(Preprocessor):
         }
         out = [_PLACEHOLDER.sub(lambda m: cites[m.group(0)], ln) for ln in out]
         bib = rendered.bibliography
-        block = ["", stash.store(STYLE + bib if self.ext.css else bib), ""]
+        if self.ext.css:
+            bib = f"<style>\n{self.ext.css}</style>\n{bib}"
+        block = ["", stash.store(bib), ""]
         if not rendered.bibliography:
             block = [""]
         if marker_at is None:
@@ -157,9 +165,10 @@ class CitationExtension(Extension):
         strict: Raise `CitationError` on an unknown key instead of logging a
             warning. Zensical's ``--strict`` does not see Python warnings, so
             this is the way to fail a build on one.
-        css: Put a ``<style>`` element before the bibliography, spacing the
-            entries and laying out hanging-indent and numeric styles. Its
-            rules have zero specificity, so a site's own CSS overrides them.
+        css: The bundled stylesheet to put in a ``<style>`` element before
+            the bibliography, or ``"none"``. ``"default"`` spaces the entries
+            and lays out hanging-indent and numeric styles. Bundled rules have
+            zero specificity, so a site's own CSS overrides them.
     """
 
     def __init__(self, **kwargs: Any) -> None:
@@ -167,13 +176,14 @@ class CitationExtension(Extension):
 
         Raises:
             FileNotFoundError: If the bibliography or CSL file is missing.
+            ValueError: If ``css`` names no bundled stylesheet.
         """
         self.config = {
             "bibliography": ["refs.bib", "BibTeX/BibLaTeX file"],
             "csl": ["", "CSL style file; empty for chicago-author-date"],
             "pandoc": ["", "pandoc binary; empty for the bundled one"],
             "strict": [False, "Fail on unknown citation keys instead of warning"],
-            "css": [True, "Add default bibliography CSS before the bibliography"],
+            "css": ["default", 'Bundled bibliography stylesheet, or "none"'],
         }
         super().__init__(**kwargs)
         self.bibliography = Path(self.getConfig("bibliography"))
@@ -185,7 +195,12 @@ class CitationExtension(Extension):
             raise FileNotFoundError(f"CSL style not found: {self.csl}")
         self.pandoc: str | None = self.getConfig("pandoc") or None
         self.strict = bool(self.getConfig("strict"))
-        self.css = bool(self.getConfig("css"))
+        name = self.getConfig("css")
+        bundled = bundled_css()
+        if name != CSS_NONE and name not in bundled:
+            choices = ", ".join(repr(n) for n in [*sorted(bundled), CSS_NONE])
+            raise ValueError(f"unknown css {name!r}; choose from {choices}")
+        self.css = bundled.get(name, "")
         self.keys = bib_keys(self.bibliography)
 
     def extendMarkdown(self, md: Markdown) -> None:
