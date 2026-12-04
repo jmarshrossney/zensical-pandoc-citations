@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import logging
 import re
+from importlib.resources import files
 from pathlib import Path
 from typing import Any
 
@@ -15,6 +16,11 @@ from zensical_refs.render import bib_keys, render
 log = logging.getLogger(__name__)
 
 MARKER = "<!-- bibliography -->"
+STYLE = (
+    "<style>\n"
+    + files("zensical_refs").joinpath("bibliography.css").read_text()
+    + "</style>\n"
+)
 
 # pandoc citation keys: start alphanumeric or _, internal punctuation allowed
 # only when followed by an alphanumeric.
@@ -94,7 +100,8 @@ class CitationPreprocessor(Preprocessor):
             _placeholder(i): stash.store(c) for i, c in enumerate(rendered.citations)
         }
         out = [_PLACEHOLDER.sub(lambda m: cites[m.group(0)], ln) for ln in out]
-        block = ["", stash.store(rendered.bibliography), ""]
+        bib = rendered.bibliography
+        block = ["", stash.store(STYLE + bib if self.ext.css else bib), ""]
         if not rendered.bibliography:
             block = [""]
         if marker_at is None:
@@ -150,6 +157,9 @@ class CitationExtension(Extension):
         strict: Raise `CitationError` on an unknown key instead of logging a
             warning. Zensical's ``--strict`` does not see Python warnings, so
             this is the way to fail a build on one.
+        css: Put a ``<style>`` element before the bibliography, spacing the
+            entries and laying out hanging-indent and numeric styles. Its
+            rules have zero specificity, so a site's own CSS overrides them.
     """
 
     def __init__(self, **kwargs: Any) -> None:
@@ -163,6 +173,7 @@ class CitationExtension(Extension):
             "csl": ["", "CSL style file; empty for chicago-author-date"],
             "pandoc": ["", "pandoc binary; empty for the bundled one"],
             "strict": [False, "Fail on unknown citation keys instead of warning"],
+            "css": [True, "Add default bibliography CSS before the bibliography"],
         }
         super().__init__(**kwargs)
         self.bibliography = Path(self.getConfig("bibliography"))
@@ -174,6 +185,7 @@ class CitationExtension(Extension):
             raise FileNotFoundError(f"CSL style not found: {self.csl}")
         self.pandoc: str | None = self.getConfig("pandoc") or None
         self.strict = bool(self.getConfig("strict"))
+        self.css = bool(self.getConfig("css"))
         self.keys = bib_keys(self.bibliography)
 
     def extendMarkdown(self, md: Markdown) -> None:

@@ -20,6 +20,7 @@ pip install zensical-refs
 bibliography = "refs.bib"  # relative to where zensical runs
 csl = "apa.csl"            # optional; pandoc's chicago-author-date if unset
 strict = false             # true: an unknown key fails the build
+css = true                 # false: leave out the default bibliography CSS
 ```
 
 Adding any `markdown_extensions` table replaces Zensical's default set, so list the other extensions you use alongside it.

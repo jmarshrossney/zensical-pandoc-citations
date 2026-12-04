@@ -22,6 +22,7 @@ bibliography = "refs.bib"
 csl = "apa.csl"
 strict = false
 pandoc = ""
+css = true
 ```
 
 | Key | Default | Meaning |
@@ -30,6 +31,9 @@ pandoc = ""
 | `csl` | empty | CSL style file; empty for pandoc's built-in `chicago-author-date` |
 | `strict` | `false` | Fail the build on a key missing from the bibliography, instead of warning |
 | `pandoc` | empty | pandoc binary to use; empty for the bundled one |
+| `css` | `true` | Add a `<style>` element that spaces the bibliography entries and sets them in a slightly smaller font |
+
+The default CSS has zero specificity, so any rule for `.csl-bib-body` or `.csl-entry` in your own stylesheet overrides it; set `css = false` to leave it out altogether.
 
 Adding any `markdown_extensions` table replaces Zensical's default set, so list the other extensions you use alongside it.
 
@@ -41,17 +45,17 @@ The syntax is pandoc's.
 
 | Source | Renders as |
 | --- | --- |
-| `[@Pandoc]` | [@Pandoc] |
-| `[@Pandoc; @CSL]` | [@Pandoc; @CSL] |
-| `[see @CSL, sec. 2]` | [see @CSL, sec. 2] |
-| `MacFarlane [-@Pandoc]` | MacFarlane [-@Pandoc] |
+| `[@Metropolis1953]` | [@Metropolis1953] |
+| `[@Metropolis1953; @Harris2020]` | [@Metropolis1953; @Harris2020] |
+| `[see @Harris2020, p. 358]` | [see @Harris2020, p. 358] |
+| `Metropolis et al. [-@Metropolis1953]` | Metropolis et al. [-@Metropolis1953] |
 
 The bibliography goes where the page has `<!-- bibliography -->` on a line of its own, as on this page, or at the end of the page if it has none.
 It lists only what the page cites.
 
-Citations inside code blocks, inline code and maths are left as written, as `` `[@Pandoc]` `` shows.
+Citations inside code blocks, inline code and maths are left as written, as `` `[@Metropolis1953]` `` shows.
 
-Bare citations without brackets (`@Pandoc says`) are not recognised.
+Bare citations without brackets (`@Metropolis1953 says`) are not recognised.
 
 ## Rebuilding
 
