@@ -10,18 +10,16 @@ References are specified in a `.bib` file, formatted by pandoc's citeproc [@Pand
 
 ## Installation
 
-Install from the github repository.
-
 === "uv"
 
     ```sh
-    uv add git+https://github.com/jmarshrossney/zensical-pandoc-citations
+    uv add zensical-pandoc-citations
     ```
 
 === "pip"
 
     ```sh
-    pip install git+https://github.com/jmarshrossney/zensical-pandoc-citations
+    pip install zensical-pandoc-citations
     ```
 
 This also installs pandoc through [`pypandoc-binary`](https://pypi.org/project/pypandoc-binary/).

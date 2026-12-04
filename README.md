@@ -1,5 +1,7 @@
 # zensical-pandoc-citations
 
+[![PyPI version](https://img.shields.io/pypi/v/zensical-pandoc-citations)](https://pypi.org/project/zensical-pandoc-citations/)
+[![Python versions](https://img.shields.io/pypi/pyversions/zensical-pandoc-citations)](https://pypi.org/project/zensical-pandoc-citations/)
 [![CI](https://github.com/jmarshrossney/zensical-pandoc-citations/actions/workflows/ci.yml/badge.svg)](https://github.com/jmarshrossney/zensical-pandoc-citations/actions/workflows/ci.yml)
 [![Docs](https://github.com/jmarshrossney/zensical-pandoc-citations/actions/workflows/docs.yml/badge.svg)](https://jmarshrossney.github.io/zensical-pandoc-citations)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://github.com/jmarshrossney/zensical-pandoc-citations/blob/main/LICENSE)
@@ -16,12 +18,10 @@ See the [**documentation**](https://jmarshrossney.github.io/zensical-pandoc-cita
 
 ## Installation
 
-Install from the github repository.
-
 ```sh
-uv add git+https://github.com/jmarshrossney/zensical-pandoc-citations
+uv add zensical-pandoc-citations
 # or
-pip install git+https://github.com/jmarshrossney/zensical-pandoc-citations
+pip install zensical-pandoc-citations
 ```
 
 This also installs pandoc through [`pypandoc-binary`](https://pypi.org/project/pypandoc-binary/).
