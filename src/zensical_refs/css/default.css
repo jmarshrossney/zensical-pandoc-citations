@@ -1,0 +1,23 @@
+/* Default layout for pandoc's bibliography markup.
+   :where() gives every rule zero specificity, so any site stylesheet wins. */
+:where(.csl-bib-body) {
+  font-size: 0.9em;
+}
+:where(.csl-bib-body .csl-entry) {
+  clear: both;
+  margin-bottom: 0.75em;
+}
+:where(.csl-bib-body.hanging-indent .csl-entry) {
+  padding-left: 2em;
+  text-indent: -2em;
+}
+:where(.csl-bib-body .csl-left-margin) {
+  float: left;
+  min-width: 2.5em;
+}
+:where(.csl-bib-body .csl-right-inline) {
+  margin-left: 2.5em;
+}
+:where(.csl-bib-body .csl-indent) {
+  margin-left: 2em;
+}

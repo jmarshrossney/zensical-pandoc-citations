@@ -63,6 +63,27 @@ def test_marker_places_bibliography(md):
     assert "<p><div" not in html
 
 
+def test_default_css_precedes_bibliography(md):
+    html = md(f"Text [@{KENNEDY}].")
+    assert html.index("<style>") < html.index(".csl-entry") < html.index('id="refs"')
+    assert "<p><style>" not in html
+
+
+def test_css_can_be_turned_off(md):
+    html = md(f"Text [@{KENNEDY}].", css="none")
+    assert "<style>" not in html
+    assert 'id="refs"' in html
+
+
+def test_unknown_css_lists_the_choices():
+    with pytest.raises(ValueError, match=r"'default', 'none'"):
+        CitationExtension(bibliography=str(BIB), css="fancy")
+
+
+def test_no_css_without_bibliography(md):
+    assert "<style>" not in md("No citations.")
+
+
 def test_code_is_left_alone(md):
     html = md(f"Inline `[@{KENNEDY}]` and\n\n```\n[@{CLEARY}]\n```\n")
     assert f"[@{KENNEDY}]" in html
