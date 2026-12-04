@@ -1,7 +1,7 @@
 import pytest
 
-from zensical_refs import PandocError
-from zensical_refs.render import bib_keys, render
+from zensical_pandoc_citations import PandocError
+from zensical_pandoc_citations.render import bib_keys, render
 
 from .conftest import BIB
 

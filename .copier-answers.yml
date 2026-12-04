@@ -7,9 +7,9 @@ author_name: Joe Marsh Rossney
 copyright_holder: Joe Marsh Rossney
 github_owner: jmarshrossney
 kind: software
-package_name: zensical_refs
+package_name: zensical_pandoc_citations
 project_description: Pandoc-rendered citations and per-page bibliographies for Zensical.
-project_name: zensical-refs
+project_name: zensical-pandoc-citations
 release: pypi
 with_cli: false
 with_docs: true

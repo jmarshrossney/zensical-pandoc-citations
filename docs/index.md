@@ -1,4 +1,4 @@
-# zensical-refs
+# zensical-pandoc-citations
 
 Render citations and bibliographies in [Zensical](https://zensical.org/) sites (such as this one).
 
@@ -15,13 +15,13 @@ Install from the github repository.
 === "uv"
 
     ```sh
-    uv add git+https://github.com/jmarshrossney/zensical-refs
+    uv add git+https://github.com/jmarshrossney/zensical-pandoc-citations
     ```
 
 === "pip"
 
     ```sh
-    pip install git+https://github.com/jmarshrossney/zensical-refs
+    pip install git+https://github.com/jmarshrossney/zensical-pandoc-citations
     ```
 
 This also installs pandoc through [`pypandoc-binary`](https://pypi.org/project/pypandoc-binary/).
@@ -30,7 +30,7 @@ This also installs pandoc through [`pypandoc-binary`](https://pypi.org/project/p
 
 ```toml
 # zensical.toml
-[project.markdown_extensions.zensical_refs]
+[project.markdown_extensions.zensical_pandoc_citations]
 bibliography = "refs.bib"
 csl = "apa.csl"
 strict = false
@@ -70,7 +70,7 @@ If the page has `<!-- bibliography -->` (on a line of its own) it will instead b
 
 ### CSS
 
-You can override the bundled CSS rules in [default.css](https://github.com/jmarshrossney/zensical-refs/blob/main/src/zensical_refs/css/default.css) in your own stylesheet (no need for `!important`), e.g.
+You can override the bundled CSS rules in [default.css](https://github.com/jmarshrossney/zensical-pandoc-citations/blob/main/src/zensical_pandoc_citations/css/default.css) in your own stylesheet (no need for `!important`), e.g.
 
 ```css
 /* docs/stylesheets/extra.css */

@@ -1,3 +1,3 @@
 # API Reference
 
-::: zensical_refs
+::: zensical_pandoc_citations

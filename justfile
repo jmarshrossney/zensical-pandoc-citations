@@ -27,12 +27,12 @@ test:
 # Run tests with coverage report.
 [group('test')]
 test-cov:
-  pytest --cov=zensical_refs --cov-report=term-missing --cov-fail-under=90
+  pytest --cov=zensical_pandoc_citations --cov-report=term-missing --cov-fail-under=90
 
 # Run doctest examples embedded in source docstrings.
 [group('test')]
 doctest:
-  pytest --doctest-modules src/zensical_refs
+  pytest --doctest-modules src/zensical_pandoc_citations
 
 # Build the documentation using Zensical.
 [group('docs')]
@@ -102,7 +102,7 @@ release-test:
   git fetch --quiet origin main
   [[ $(git rev-parse HEAD) == $(git rev-parse origin/main) ]] \
     || { echo "main differs from origin/main" >&2; exit 1; }
-  ! curl -sf "https://test.pypi.org/pypi/zensical-refs/$v/json" >/dev/null \
+  ! curl -sf "https://test.pypi.org/pypi/zensical-pandoc-citations/$v/json" >/dev/null \
     || { echo "$v is already on TestPyPI" >&2; exit 1; }
   gh auth status >/dev/null || { echo "gh is not logged in" >&2; exit 1; }
   gh workflow run publish.yml -f target=testpypi
@@ -111,4 +111,4 @@ release-test:
 # Project-specific recipes go in this file, which the template never writes, so
 # `copier update` cannot conflict with them. They are listed alongside these,
 # but cannot override them.
-import? 'zensical-refs.just'
+import? 'zensical-pandoc-citations.just'

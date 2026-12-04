@@ -1,14 +1,14 @@
-# zensical-refs
+# zensical-pandoc-citations
 
-[![CI](https://github.com/jmarshrossney/zensical-refs/actions/workflows/ci.yml/badge.svg)](https://github.com/jmarshrossney/zensical-refs/actions/workflows/ci.yml)
-[![Docs](https://github.com/jmarshrossney/zensical-refs/actions/workflows/docs.yml/badge.svg)](https://jmarshrossney.github.io/zensical-refs)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://github.com/jmarshrossney/zensical-refs/blob/main/LICENSE)
+[![CI](https://github.com/jmarshrossney/zensical-pandoc-citations/actions/workflows/ci.yml/badge.svg)](https://github.com/jmarshrossney/zensical-pandoc-citations/actions/workflows/ci.yml)
+[![Docs](https://github.com/jmarshrossney/zensical-pandoc-citations/actions/workflows/docs.yml/badge.svg)](https://jmarshrossney.github.io/zensical-pandoc-citations)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://github.com/jmarshrossney/zensical-pandoc-citations/blob/main/LICENSE)
 
 Render citations and bibliographies in [Zensical](https://zensical.org/) sites.
 
 References are specified in a `.bib` file, formatted by pandoc's citeproc, and styled using a `.csl` file written in the Citation Style Language.
 
-See the [**documentation**](https://jmarshrossney.github.io/zensical-refs/)) for both instructions and an example of how this looks in practice.
+See the [**documentation**](https://jmarshrossney.github.io/zensical-pandoc-citations/)) for both instructions and an example of how this looks in practice.
 
 > [!NOTE]
 > This is a stop-gap solution, up until the [Zensical module API](https://zensical.org/roadmap/#module-api) system is released.
@@ -19,9 +19,9 @@ See the [**documentation**](https://jmarshrossney.github.io/zensical-refs/)) for
 Install from the github repository.
 
 ```sh
-uv add git+https://github.com/jmarshrossney/zensical-refs
+uv add git+https://github.com/jmarshrossney/zensical-pandoc-citations
 # or
-pip install git+https://github.com/jmarshrossney/zensical-refs
+pip install git+https://github.com/jmarshrossney/zensical-pandoc-citations
 ```
 
 This also installs pandoc through [`pypandoc-binary`](https://pypi.org/project/pypandoc-binary/).
@@ -30,7 +30,7 @@ This also installs pandoc through [`pypandoc-binary`](https://pypi.org/project/p
 
 ```toml
 # zensical.toml
-[project.markdown_extensions.zensical_refs]
+[project.markdown_extensions.zensical_pandoc_citations]
 bibliography = "refs.bib"
 csl = "apa.csl"
 strict = false
@@ -70,7 +70,7 @@ If the page has `<!-- bibliography -->` (on a line of its own) it will instead b
 
 ### CSS
 
-You can override the bundled CSS rules in [default.css](https://github.com/jmarshrossney/zensical-refs/blob/main/src/zensical_refs/css/default.css) in your own stylesheet (no need for `!important`), e.g.
+You can override the bundled CSS rules in [default.css](https://github.com/jmarshrossney/zensical-pandoc-citations/blob/main/src/zensical_pandoc_citations/css/default.css) in your own stylesheet (no need for `!important`), e.g.
 
 ```css
 /* docs/stylesheets/extra.css */

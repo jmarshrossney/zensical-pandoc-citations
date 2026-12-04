@@ -2,13 +2,13 @@
 
 use_directory_urls = false
 
-site_name = "zensical-refs"
+site_name = "zensical-pandoc-citations"
 site_description = "Pandoc-rendered citations and per-page bibliographies for Zensical."
 site_author = "Joe Marsh Rossney"
-site_url = "https://jmarshrossney.github.io/zensical-refs"
+site_url = "https://jmarshrossney.github.io/zensical-pandoc-citations"
 
-repo_name = "jmarshrossney/zensical-refs"
-repo_url = "https://github.com/jmarshrossney/zensical-refs"
+repo_name = "jmarshrossney/zensical-pandoc-citations"
+repo_url = "https://github.com/jmarshrossney/zensical-pandoc-citations"
 
 copyright = """
 Copyright &copy; 2026 Joe Marsh Rossney
@@ -98,7 +98,7 @@ custom_checkbox = true
 [project.markdown_extensions.pymdownx.tilde]
 
 # This package, rendering the citations in its own docs.
-[project.markdown_extensions.zensical_refs]
+[project.markdown_extensions.zensical_pandoc_citations]
 bibliography = "docs/refs.bib"
 strict = true
 

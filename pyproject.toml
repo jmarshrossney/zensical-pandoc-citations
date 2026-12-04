@@ -5,7 +5,7 @@ requires = ["uv_build>=0.13.0,<0.14.0"]
 build-backend = "uv_build"
 
 [project]
-name = "zensical-refs"
+name = "zensical-pandoc-citations"
 version = "0.1.0.dev0"
 description = "Pandoc-rendered citations and per-page bibliographies for Zensical."
 authors = [
@@ -30,9 +30,9 @@ classifiers = [
 ]
 
 [project.urls]
-Homepage = "https://jmarshrossney.github.io/zensical-refs"
-Repository = "https://github.com/jmarshrossney/zensical-refs"
-Documentation = "https://jmarshrossney.github.io/zensical-refs"
+Homepage = "https://jmarshrossney.github.io/zensical-pandoc-citations"
+Repository = "https://github.com/jmarshrossney/zensical-pandoc-citations"
+Documentation = "https://jmarshrossney.github.io/zensical-pandoc-citations"
 
 # These bounds are floors, not pins: `uv sync` already resolves to the newest
 # version each one allows, so raising them changes nothing for anyone. Do not

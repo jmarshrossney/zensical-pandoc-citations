@@ -3,7 +3,7 @@
 A Python-Markdown extension, configured in ``zensical.toml``:
 
 ```toml
-[project.markdown_extensions.zensical_refs]
+[project.markdown_extensions.zensical_pandoc_citations]
 bibliography = "refs.bib"
 csl = "styles/apa.csl"
 ```
@@ -13,7 +13,11 @@ call, and the page's bibliography is placed at ``<!-- bibliography -->``, or
 appended to the page if there is no marker.
 """
 
-from zensical_refs.extension import CitationError, CitationExtension, makeExtension
-from zensical_refs.render import PandocError
+from zensical_pandoc_citations.extension import (
+    CitationError,
+    CitationExtension,
+    makeExtension,
+)
+from zensical_pandoc_citations.render import PandocError
 
 __all__ = ["CitationError", "CitationExtension", "PandocError", "makeExtension"]

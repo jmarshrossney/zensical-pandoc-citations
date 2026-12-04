@@ -11,14 +11,16 @@ from typing import Any
 from markdown import Extension, Markdown
 from markdown.preprocessors import Preprocessor
 
-from zensical_refs.render import bib_keys, render
+from zensical_pandoc_citations.render import bib_keys, render
 
 log = logging.getLogger(__name__)
 
 MARKER = "<!-- bibliography -->"
 CSS_NONE = "none"
 _TOOLTIPS_CSS = (
-    files("zensical_refs").joinpath("tooltips.css").read_text(encoding="utf-8")
+    files("zensical_pandoc_citations")
+    .joinpath("tooltips.css")
+    .read_text(encoding="utf-8")
 )
 
 
@@ -26,7 +28,7 @@ def bundled_css() -> dict[str, str]:
     """Return the bundled bibliography stylesheets, by name."""
     return {
         f.name.removesuffix(".css"): f.read_text(encoding="utf-8")
-        for f in files("zensical_refs").joinpath("css").iterdir()
+        for f in files("zensical_pandoc_citations").joinpath("css").iterdir()
         if f.name.endswith(".css")
     }
 
@@ -246,9 +248,11 @@ class CitationExtension(Extension):
         Priority 27 is above ``HtmlBlockPreprocessor`` (20), so the marker
         comment is still plain text, and above fenced code (25).
         """
-        md.preprocessors.register(CitationPreprocessor(md, self), "zensical_refs", 27)
+        md.preprocessors.register(
+            CitationPreprocessor(md, self), "zensical_pandoc_citations", 27
+        )
 
 
 def makeExtension(**kwargs: Any) -> CitationExtension:
-    """Entry point Python-Markdown calls for ``zensical_refs`` in config."""
+    """Entry point Python-Markdown calls for ``zensical_pandoc_citations`` in config."""
     return CitationExtension(**kwargs)
