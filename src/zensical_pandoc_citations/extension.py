@@ -47,7 +47,10 @@ _KEY = r"[\w](?:[\w]|[:.#$%&\-+?<>~/](?=[\w]))*"
 # author-suppressed with '-'.
 _KEY_REF = re.compile(rf"(?:^|(?<=[\s;]))-?@({_KEY})")
 # A bracketed span, not an image, link text, link reference or footnote.
-_BRACKETS = re.compile(r"(?<![!\\\]])\[([^\[\]\n]+)\](?![(\[{:])")
+_BRACKETS = re.compile(r"(?<![!\\\]])\[([^\[\]\n]+)\](?![(\[{])")
+# The label of a link reference or footnote definition, which only ever opens
+# a line; indented, since definitions nest inside admonitions, tabs and lists.
+_DEFINITION = re.compile(r"^\s*\[[^\[\]\n]+\]:")
 # Spans to leave alone: code, and inline math as arithmatex reads it.
 _VERBATIM = re.compile(
     r"(`+).+?\1"
@@ -158,9 +161,10 @@ class CitationPreprocessor(Preprocessor):
 
     def _collect(self, line: str, groups: list[str]) -> str:
         """Swap citation groups outside code and math for placeholders."""
-        parts: list[str] = []
-        pos = 0
-        for span in _VERBATIM.finditer(line):
+        definition = _DEFINITION.match(line)
+        pos = definition.end() if definition else 0
+        parts: list[str] = [line[:pos]]
+        for span in _VERBATIM.finditer(line, pos):
             parts.append(self._swap(line[pos : span.start()], groups))
             parts.append(span.group(0))
             pos = span.end()

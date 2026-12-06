@@ -130,6 +130,8 @@ def test_code_is_left_alone(md):
         "[contact someone@example.org]",
         "![alt @x](img.png)",
         "[label]: https://example.org/@x",
+        "[@b]: https://example.org",
+        "!!! note\n    [@b]: https://example.org",
         "Plain [brackets] here.",
     ],
 )
@@ -137,6 +139,20 @@ def test_non_citations_untouched(md, src):
     html = md(src)
     assert 'id="refs"' not in html
     assert 'class="citation"' not in html
+
+
+@pytest.mark.parametrize(
+    "src",
+    [
+        f"See [@{KENNEDY}]: a colon after a citation.",
+        f"- [@{KENNEDY}]: a list item opening with a citation.",
+        f"Text.[^1]\n\n[^1]: A footnote citing [@{KENNEDY}].",
+    ],
+)
+def test_citation_before_colon(md, src):
+    html = md(src)
+    assert entry_ids(html) == [KENNEDY]
+    assert f"@{KENNEDY}" not in html
 
 
 def test_page_without_citations_drops_marker(md):
